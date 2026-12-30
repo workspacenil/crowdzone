@@ -27,14 +27,14 @@
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast__dot"></span><span id="toastText">Mango Lassi added to your order</span></div>
 
 <header class="nav">
-  <a class="brand" href="#hero" aria-label="CrowdZone home">
+  <a class="brand" href="#journey" aria-label="CrowdZone home">
     <span class="brand__badge" aria-hidden="true">
       <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 26V14l14 12V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
     </span>
     <span class="brand__word">CROWDZONE</span>
   </a>
   <nav class="nav__links" aria-label="Main">
-    <a href="#hero">Home</a>
+    <a href="#journey">Home</a>
     <a href="#menu">Menu</a>
     <a href="#story">Our Story</a>
     <a href="#reserve">Reserve</a>
@@ -61,120 +61,38 @@
 </header>
 
 <main>
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="hero" data-flavor="2">
-    <div class="hero__ghost" id="ghost" aria-hidden="true">MANGO</div>
-
-    <div class="hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow"><span class="eyebrow__num" id="heroNum">03</span><span class="eyebrow__line"></span><span id="heroCat">LASSI</span></p>
-        <h1 class="hero__name" id="heroName">Mango Lassi</h1>
-        <p class="hero__tag" id="heroTag">GOLDEN. CREAMY. DIVINE.</p>
-        <p class="hero__desc" id="heroDesc">Ripe Rajshahi mangoes blended with thick yoghurt.</p>
-        <ul class="chips" id="heroChips">
-          <li>MANGO</li><li>YOGHURT</li><li>PISTACHIO</li>
-        </ul>
-        <p class="price"><span class="price__from">FROM</span><strong class="price__val" id="heroPrice">4,20<span class="rs"> €</span></strong></p>
-      </div>
-
-      <div class="hero__stage">
-        <img class="hero__img" id="heroImg" src="assets/img/mango.webp" alt="Mango Lassi" width="1000" height="1000">
-        <span class="cube cube--1" aria-hidden="true"></span>
-        <span class="cube cube--2" aria-hidden="true"></span>
-        <span class="cube cube--3" aria-hidden="true"></span>
-      </div>
-
-      <aside class="cfg" aria-label="Make it yours">
-        <h3 class="cfg__title">MAKE IT YOURS</h3>
-
-        <div class="cfg__block">
-          <span class="cfg__label">SIZE</span>
-          <div class="seg" data-group="size">
-            <button class="seg__btn" data-val="S"><b>S</b><i>12 oz</i></button>
-            <button class="seg__btn" data-val="M"><b>M</b><i>16 oz</i></button>
-            <button class="seg__btn is-on" data-val="L"><b>L</b><i>20 oz</i></button>
-          </div>
-        </div>
-
-        <div class="cfg__block">
-          <span class="cfg__label">SWEETNESS</span>
-          <div class="seg seg--4" data-group="sweet">
-            <button class="seg__btn" data-val="0">0%</button>
-            <button class="seg__btn is-on" data-val="25">25%</button>
-            <button class="seg__btn" data-val="50">50%</button>
-            <button class="seg__btn" data-val="100">100%</button>
-          </div>
-        </div>
-
-        <div class="cfg__block">
-          <span class="cfg__label">ICE</span>
-          <div class="seg" data-group="ice">
-            <button class="seg__btn" data-val="light">Light</button>
-            <button class="seg__btn" data-val="regular">Regular</button>
-            <button class="seg__btn is-on" data-val="extra">Extra</button>
-          </div>
-        </div>
-
-        <div class="cfg__block">
-          <span class="cfg__label">ADD-ONS</span>
-          <ul class="addons">
-            <li><label class="addon"><input type="checkbox" data-addon="pearls" data-price="0.5"><span class="addon__box" aria-hidden="true"></span><span class="addon__name">Extra pearls</span><span class="addon__price">+0,50<span class="rs"> €</span></span></label></li>
-            <li><label class="addon"><input type="checkbox" data-addon="cream" data-price="0.4"><span class="addon__box" aria-hidden="true"></span><span class="addon__name">Whipped cream</span><span class="addon__price">+0,40<span class="rs"> €</span></span></label></li>
-            <li><label class="addon"><input type="checkbox" data-addon="drizzle" data-price="0.6"><span class="addon__box" aria-hidden="true"></span><span class="addon__name">Chocolate drizzle</span><span class="addon__price">+0,60<span class="rs"> €</span></span></label></li>
-          </ul>
-        </div>
-
-        <div class="cfg__foot">
-          <div class="qty" role="group" aria-label="Quantity">
-            <button class="qty__btn" data-step="-1" aria-label="Decrease">−</button>
-            <span class="qty__val" id="qtyVal">1</span>
-            <button class="qty__btn" data-step="1" aria-label="Increase">+</button>
-          </div>
-          <button class="btn-add" id="btnAdd">ADD <span id="addTotal">4,20 €</span></button>
-        </div>
-      </aside>
-    </div>
-
-    <div class="strip">
-      <button class="strip__arrow" aria-label="Previous flavour">
-        <svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <ul class="strip__list" id="stripList">
-        <li><button class="thumb" data-i="0" aria-label="Litchi Lime"><img src="assets/img/litchi-sm.webp" alt=""></button></li>
-        <li><button class="thumb" data-i="1" aria-label="Matcha Milk Tea"><img src="assets/img/matcha-sm.webp" alt=""></button></li>
-        <li><button class="thumb is-on" data-i="2" aria-label="Mango Lassi"><img src="assets/img/mango-sm.webp" alt=""></button></li>
-        <li><button class="thumb" data-i="3" aria-label="Blueberry Smoothie"><img src="assets/img/blueberry-sm.webp" alt=""></button></li>
-        <li><button class="thumb" data-i="4" aria-label="Dark Hot Chocolate"><img src="assets/img/chocolate-sm.webp" alt=""></button></li>
-        <li><button class="thumb" data-i="5" aria-label="Oreo Frappe"><img src="assets/img/oreo-sm.webp" alt=""></button></li>
-      </ul>
-      <button class="strip__arrow" aria-label="Next flavour">
-        <svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-    <p class="strip__hint"><span id="stripIdx">03</span><span class="strip__dash"></span>06 <em>DRAG TO EXPLORE</em></p>
-  </section>
-
-
-  <!-- ============ FLAVOUR JOURNEY (scroll-pinned) ============ -->
+  <!-- ============ THE LINE-UP — the parade ============ -->
   <section class="journey" id="journey" aria-label="The line-up">
     <div class="journey__pin">
       <div class="journey__ghost" id="jGhost" aria-hidden="true">LITCHI</div>
-      <div class="journey__stage" id="jStage">
-        <img class="journey__img" src="assets/img/litchi.webp" alt="Litchi Lime">
-        <img class="journey__img" src="assets/img/matcha.webp" alt="Matcha Milk Tea">
-        <img class="journey__img" src="assets/img/mango.webp" alt="Mango Lassi">
-        <img class="journey__img" src="assets/img/blueberry.webp" alt="Blueberry Smoothie">
-        <img class="journey__img" src="assets/img/chocolate.webp" alt="Dark Hot Chocolate">
-        <img class="journey__img" src="assets/img/oreo.webp" alt="Oreo Frappe">
+
+      <div class="journey__grid">
+        <div class="journey__copy">
+          <p class="eyebrow"><span class="eyebrow__num" id="jNum">01</span><span class="eyebrow__line"></span><span id="jCat">COLD BEVERAGE</span></p>
+          <h1 class="journey__name" id="jName">Litchi Lime</h1>
+          <p class="journey__tag" id="jTag">ZESTY. COOL. IRRESISTIBLE.</p>
+          <p class="journey__desc" id="jDesc">Crushed ice with a kiss of mint. Rajshahi summer in a glass.</p>
+          <ul class="chips" id="jChips">
+            <li>FRESH LITCHI</li><li>LIME</li><li>MINT</li>
+          </ul>
+          <p class="price"><span class="price__from">FROM</span><strong class="price__val" id="jPrice">4,50<span class="rs"> €</span></strong></p>
+          <button class="parade__add" id="jAdd">ADD TO ORDER <span id="jAddPrice">4,50 €</span></button>
+        </div>
+
+        <div class="journey__stage" id="jStage">
+          <img class="journey__img" src="assets/img/litchi.webp" alt="Litchi Lime">
+          <img class="journey__img" src="assets/img/matcha.webp" alt="Matcha Milk Tea">
+          <img class="journey__img" src="assets/img/mango.webp" alt="Mango Lassi">
+          <img class="journey__img" src="assets/img/blueberry.webp" alt="Blueberry Smoothie">
+          <img class="journey__img" src="assets/img/chocolate.webp" alt="Dark Hot Chocolate">
+          <img class="journey__img" src="assets/img/oreo.webp" alt="Oreo Frappe">
+        </div>
+
+        <ul class="journey__dots" id="jDots" aria-hidden="true">
+          <li class="is-on"></li><li></li><li></li><li></li><li></li><li></li>
+        </ul>
       </div>
-      <div class="journey__meta">
-        <p class="journey__eyebrow">THE LINE-UP</p>
-        <h2 class="journey__name" id="jName">Litchi Lime</h2>
-        <p class="journey__tag" id="jTag">ZESTY. COOL. IRRESISTIBLE.</p>
-      </div>
-      <ul class="journey__dots" id="jDots" aria-hidden="true">
-        <li class="is-on"></li><li></li><li></li><li></li><li></li><li></li>
-      </ul>
+
       <p class="journey__hint">KEEP SCROLLING</p>
     </div>
   </section>
@@ -414,7 +332,7 @@
 </footer>
 
 <div class="mobilebar" id="mobileBar">
-  <div class="mobilebar__info"><b id="mbName">Mango Lassi</b><span><span id="mbPrice">4,20 €</span> · <em>Customize</em></span></div>
+  <div class="mobilebar__info"><b id="mbName">Mango Lassi</b><span><span id="mbPrice">4,20 €</span> · <em>Blended to order</em></span></div>
   <button class="mobilebar__add" id="mbAdd">Add to order <span aria-hidden="true">+</span></button>
 </div>
 
