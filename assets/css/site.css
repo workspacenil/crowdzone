@@ -88,8 +88,8 @@ ul,ol,dl{list-style:none}
   background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.10),transparent 60%);
 }
 .hero__ghost{
-  position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);
-  font-family:var(--anton);font-size:340px;line-height:.8;letter-spacing:.01em;
+  position:absolute;left:46%;top:47%;transform:translate(-50%,-50%);
+  font-family:var(--anton);font-size:296px;line-height:.8;letter-spacing:.01em;
   color:rgba(255,255,255,.15);white-space:nowrap;pointer-events:none;user-select:none;
   transition:opacity .3s;
 }
@@ -573,4 +573,208 @@ ul,ol,dl{list-style:none}
   .reserve{padding:50px 24px 64px}
   .foot{padding:40px 28px 100px}
   .foot__cols{grid-template-columns:repeat(3,1fr);max-width:620px}
+}
+
+/* ============================================================
+   POLISH LAYER — texture, motion, micro-interactions
+   ============================================================ */
+:root{
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+}
+::selection{background:#C9F24D;color:#16210a}
+:focus-visible{outline:2px solid #C9F24D;outline-offset:3px;border-radius:8px}
+html{scrollbar-color:rgba(255,255,255,.28) transparent}
+
+/* film grain */
+.grain{
+  position:fixed;inset:-50%;z-index:65;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;will-change:transform;
+  animation:grainShift 8s steps(6) infinite;
+}
+@keyframes grainShift{
+  0%{transform:translate(0,0)}20%{transform:translate(-2%,1%)}40%{transform:translate(1%,-2%)}
+  60%{transform:translate(-1%,2%)}80%{transform:translate(2%,1%)}100%{transform:translate(0,0)}
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;
+  transition:height .5s var(--ease-out),background-color .5s var(--ease-out),
+             box-shadow .5s var(--ease-out),backdrop-filter .5s var(--ease-out);
+}
+.nav.is-stuck{
+  height:62px;
+  background:rgba(17,12,9,.74);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:0 1px 0 rgba(255,255,255,.07),0 18px 44px rgba(0,0,0,.22);
+}
+@media (max-width:820px){ .nav.is-stuck{height:54px} }
+
+.nav__links a{position:relative;transition:opacity .3s var(--ease-soft)}
+.nav__links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease-out);opacity:.85;
+}
+.nav__links a:hover::after{transform:scaleX(1);transform-origin:left}
+.brand{transition:opacity .3s}
+.brand:hover{opacity:.85}
+
+.pill,.iconbtn,.btn-add,.btn-lime,.card__add,.qty__btn,.strip__arrow{
+  transition:transform .35s var(--ease-out),background .35s var(--ease-out),
+             box-shadow .35s var(--ease-out),color .35s,border-color .35s,filter .35s;
+}
+.pill--accent{box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.pill--accent:hover{box-shadow:0 12px 26px rgba(0,0,0,.22);transform:translateY(-2px)}
+.pill:active,.btn-add:active,.btn-lime:active,.card__add:active,.qty__btn:active{transform:scale(.96)}
+.iconbtn:hover,.strip__arrow:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
+
+.nav__cart-badge{transition:transform .4s var(--ease-out)}
+.nav__cart-badge.is-pop{animation:badgePop .55s var(--ease-out)}
+@keyframes badgePop{0%{transform:scale(.5)}55%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+/* ---------- hero ---------- */
+.hero__copy{will-change:opacity,transform}
+.hero__img.is-entering{animation:heroImgIn .75s var(--ease-out) both,float 7s ease-in-out infinite}
+@keyframes heroImgIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+.hero__name,.hero__tag,.hero__desc{transition:color .5s var(--ease-soft)}
+.chips.is-swap li{animation:chipIn .55s var(--ease-out) both}
+.chips.is-swap li:nth-child(2){animation-delay:.05s}
+.chips.is-swap li:nth-child(3){animation-delay:.1s}
+@keyframes chipIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.price__val{transition:transform .45s var(--ease-out)}
+.price__val.is-pop{animation:pricePop .6s var(--ease-out)}
+@keyframes pricePop{0%{transform:translateY(6px);opacity:.4}100%{transform:none;opacity:1}}
+
+.cube{animation:cubeFloat 10s ease-in-out infinite}
+.cube--2{animation-duration:12s;animation-delay:-3s}
+.cube--3{animation-duration:14s;animation-delay:-6s}
+@keyframes cubeFloat{0%,100%{translate:0 0}50%{translate:0 -16px}}
+
+.thumb{transition:transform .4s var(--ease-out),border-color .4s,box-shadow .4s}
+.thumb:hover{transform:scale(1.3)}
+.thumb.is-on{box-shadow:0 0 0 4px rgba(255,255,255,.10)}
+.thumb.is-on:hover{transform:scale(1.32)}
+
+.cfg{transition:box-shadow .6s var(--ease-out),border-color .6s}
+.cfg:hover{box-shadow:0 30px 60px rgba(0,0,0,.32)}
+.seg__btn:hover{background:rgba(255,255,255,.10);color:#fff}
+.seg__btn.is-on:hover{background:var(--hero-accent);color:#1a1206}
+.addon:hover .addon__name{color:#fff}
+.addon:hover .addon__box{border-color:rgba(255,255,255,.8)}
+.btn-add{position:relative;overflow:hidden}
+.btn-add::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);
+  transform:translateX(-120%);transition:transform .8s var(--ease-out);pointer-events:none;
+}
+.btn-add:hover::after{transform:translateX(120%)}
+.btn-add:hover{box-shadow:0 12px 26px rgba(0,0,0,.28);transform:translateY(-2px)}
+
+/* ---------- ticker ---------- */
+.ticker{background:#100c09;color:var(--cream);overflow:hidden;padding:15px 0;position:relative}
+.ticker::before,.ticker::after{
+  content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;
+}
+.ticker::before{left:0;background:linear-gradient(90deg,#100c09,transparent)}
+.ticker::after{right:0;background:linear-gradient(270deg,#100c09,transparent)}
+.ticker__row{display:flex;width:max-content;animation:tick 46s linear infinite}
+.ticker__row:hover{animation-play-state:paused}
+.ticker span{
+  font-family:var(--anton);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  display:inline-flex;align-items:center;white-space:nowrap;color:rgba(242,238,226,.78);
+}
+.ticker span::after{content:"✳";font-family:var(--sans);margin:0 34px;opacity:.42;font-size:11px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- cards ---------- */
+.card{will-change:transform}
+.card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;z-index:1;
+  transition:opacity .5s var(--ease-out);
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.20),transparent 62%);
+}
+.card:hover::after{opacity:1}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 54px -14px rgba(0,0,0,.42)}
+.card__img{transition:transform .8s var(--ease-out)}
+.card:hover .card__img{transform:translateX(-50%) translateY(-8px) scale(1.05)}
+.card__ghost{transition:transform .8s var(--ease-out),opacity .6s}
+.card:hover .card__ghost{transform:translateX(7px);opacity:.85}
+.card__add{z-index:2}
+.card__add:hover{transform:scale(1.1) rotate(90deg)}
+
+/* ---------- gallery ---------- */
+.gallery__row{cursor:grab}
+.gallery__row.is-drag{cursor:grabbing;scroll-snap-type:none}
+.gallery__row.is-drag img{transform:scale(.99)}
+.gallery__row li{position:relative;transition:box-shadow .5s var(--ease-out)}
+.gallery__row li:hover{box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.gallery__row img{transition:transform .8s var(--ease-out),filter .5s}
+
+/* ---------- how ---------- */
+.how__item{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+.how__item:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(20,15,10,.12)}
+.how__icon{transition:transform .5s var(--ease-out),color .4s}
+.how__item:hover .how__icon{transform:translateY(-2px) scale(1.06);color:#a8650c}
+
+/* ---------- reserve ---------- */
+.field input,.field select,.field textarea{transition:border-color .3s,background .3s,box-shadow .3s}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 3px rgba(201,242,77,.16)}
+.btn-lime{position:relative;overflow:hidden}
+.btn-lime svg{transition:transform .4s var(--ease-out)}
+.btn-lime:hover svg{transform:translateX(4px)}
+.btn-lime:hover{box-shadow:0 14px 30px rgba(201,242,77,.25);transform:translateY(-2px)}
+.rconfirm__check{animation:popIn .55s var(--ease-out) both}
+.rconfirm__check svg path{stroke-dasharray:26;stroke-dashoffset:26;animation:drawCheck .55s .12s var(--ease-out) forwards}
+@keyframes drawCheck{to{stroke-dashoffset:0}}
+@keyframes popIn{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.rconfirm h3,.rconfirm p,.rconfirm__meta{animation:chipIn .6s .1s var(--ease-out) both}
+
+/* ---------- journey ---------- */
+.journey__meta::before{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(760px,90%);height:150%;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 60% at 50% 55%,rgba(0,0,0,.22),transparent 70%);
+}
+.journey__img{transition:filter .3s linear}
+.journey__dots li{transition:transform .45s var(--ease-out),background .45s}
+
+/* ---------- footer ---------- */
+.foot__cols a:hover,.foot__line{transition:opacity .3s}
+
+/* ---------- reveal ---------- */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity 1s var(--ease-out),transform 1.15s var(--ease-out);
+  will-change:opacity,transform;
+}
+.reveal.is-in{opacity:1;transform:none}
+
+/* ---------- desktop rhythm ---------- */
+@media (min-width:821px){
+  .menu{padding:96px 40px 104px}
+  .how{padding:92px 40px 98px}
+  .gallery{padding:84px 0 92px 40px}
+  .reserve{padding:90px 40px 96px}
+  .foot{padding:64px 40px 40px}
+  .h2{font-size:66px}
+  .h2--story{font-size:60px}
+  .hero__name{font-size:46px}
+  .menu__copy{font-size:13px}
+  .story__copy p{font-size:13px}
+}
+
+/* ---------- accessibility / motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .grain{display:none}
+  .reveal{opacity:1;transform:none}
+}
+
+/* hero breathing room on large screens */
+@media (min-width:1100px){
+  .hero{padding:96px 56px 26px}
+  .hero__grid{max-width:1280px}
+  .hero__copy{max-width:320px}
 }
