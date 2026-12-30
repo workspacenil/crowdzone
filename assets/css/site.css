@@ -90,7 +90,7 @@ ul,ol,dl{list-style:none}
 .hero__ghost{
   position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);
   font-family:var(--anton);font-size:340px;line-height:.8;letter-spacing:.01em;
-  color:rgba(255,255,255,.10);white-space:nowrap;pointer-events:none;user-select:none;
+  color:rgba(255,255,255,.15);white-space:nowrap;pointer-events:none;user-select:none;
   transition:opacity .3s;
 }
 .hero__grid{
@@ -260,6 +260,11 @@ ul,ol,dl{list-style:none}
 .story__media{
   position:relative;min-height:660px;border-radius:0;overflow:hidden;
   background:radial-gradient(circle at 38% 46%,#4d3320 0%,#1d1611 52%,var(--dark) 82%);
+}
+.story__media::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(14,13,11,0) 72%,var(--dark) 100%),
+             linear-gradient(0deg,var(--dark) 0%,rgba(14,13,11,0) 18%);
 }
 .story__copy{padding:88px 72px 88px 56px;display:flex;flex-direction:column;justify-content:center}
 .story__glow{
