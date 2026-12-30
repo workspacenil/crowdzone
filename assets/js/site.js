@@ -71,12 +71,9 @@
     $('#mbName').textContent = f.name;
     updateTotal();
     if (!silent) {
-      img.style.transition = 'none';
-      img.style.transform = 'translateY(10px) scale(.97)';
-      requestAnimationFrame(function () {
-        img.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)';
-        img.style.transform = '';
-      });
+      img.classList.remove('is-entering');
+      void img.offsetWidth;
+      img.classList.add('is-entering');
     }
   }
 
@@ -262,6 +259,7 @@
       var ty = d * -26;
       img.style.opacity = o.toFixed(3);
       img.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      img.style.filter = ad > 0.06 ? 'blur(' + Math.min(7, ad * 6).toFixed(1) + 'px)' : 'none';
     });
     var i0 = Math.floor(idx), i1 = Math.min(n - 1, i0 + 1), fr = idx - i0;
     var c0 = hexToRgb(FLAVOURS[i0].bg), c1 = hexToRgb(FLAVOURS[i1].bg);
@@ -313,4 +311,135 @@
 
   setFlavour(2, true);
   markReveals();
+})();
+
+/* ============================================================
+   POLISH — nav state, spotlight, drag, counters, smooth anchors
+   ============================================================ */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- nav state + hero copy fade ---- */
+  var nav = $('.nav'), heroCopy = $('.hero__copy'), navTick = false;
+  function onScroll() {
+    var y = window.pageYOffset || 0, vh = window.innerHeight;
+    if (nav) nav.classList.toggle('is-stuck', y > 80);
+    if (heroCopy && getComputedStyle(heroCopy).display !== 'contents') {
+      var t = Math.min(1, y / (vh * 0.72));
+      heroCopy.style.opacity = (1 - t).toFixed(3);
+      heroCopy.style.transform = 'translateY(' + (y * -0.05).toFixed(1) + 'px)';
+    }
+    navTick = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!navTick) { navTick = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  /* ---- card spotlight ---- */
+  $$('.card').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  });
+
+  /* ---- cart badge pop ---- */
+  var badge = $('#cartBadge');
+  if (badge && window.MutationObserver) {
+    new MutationObserver(function () {
+      badge.classList.remove('is-pop');
+      void badge.offsetWidth;
+      badge.classList.add('is-pop');
+    }).observe(badge, { childList: true, characterData: true, subtree: true });
+  }
+
+  /* ---- flavour swap flourishes ---- */
+  var chips = $('#heroChips'), priceEl = $('#heroPrice'), chipTimer, priceTimer;
+  function swapClass(el, cls, timer) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    clearTimeout(timer);
+    return setTimeout(function () { el.classList.remove(cls); }, 700);
+  }
+  if (chips && window.MutationObserver) {
+    new MutationObserver(function () { chipTimer = swapClass(chips, 'is-swap', chipTimer); })
+      .observe(chips, { childList: true });
+  }
+  if (priceEl && window.MutationObserver) {
+    new MutationObserver(function () { priceTimer = swapClass(priceEl, 'is-pop', priceTimer); })
+      .observe(priceEl, { childList: true, characterData: true, subtree: true });
+  }
+
+  /* ---- gallery drag ---- */
+  var row = $('#galleryRow');
+  if (row) {
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    row.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      down = true; moved = false; startX = e.clientX; startLeft = row.scrollLeft;
+      row.classList.add('is-drag');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      row.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false;
+      row.classList.remove('is-drag');
+    });
+    row.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+  }
+
+  /* ---- stats count-up ---- */
+  var statsEl = $('.stats');
+  if (statsEl && window.IntersectionObserver) {
+    var counted = false;
+    var sio = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting || counted) return;
+      counted = true;
+      $$('.stats dt', statsEl).forEach(function (dt) {
+        var raw = dt.textContent.trim();
+        var m = raw.match(/^(\d+(?:\.\d+)?)([^\d]*)$/);
+        if (!m) return;
+        var target = parseFloat(m[1]), suffix = m[2], dec = (m[1].split('.')[1] || '').length;
+        if (reduce) { dt.textContent = target.toFixed(dec) + suffix; return; }
+        var t0 = null, dur = 1500;
+        dt.textContent = (0).toFixed(dec) + suffix;
+        requestAnimationFrame(function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          var e = 1 - Math.pow(1 - p, 3);
+          dt.textContent = (target * e).toFixed(dec) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        });
+      });
+      sio.disconnect();
+    }, { threshold: 0.35 });
+    sio.observe(statsEl);
+  }
+
+  /* ---- smooth in-page anchors ---- */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      var top = el.getBoundingClientRect().top + window.pageYOffset - 60;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
 })();
