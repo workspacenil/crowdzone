@@ -39,7 +39,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var hero = $('#hero');
-  var state = { i: 2, qty: 1, cart: 0 };
+  var state = { i: 0, qty: 1, cart: 0 };
   var toastTimer;
 
   function num(n) { return n.toFixed(2).replace('.', ','); }
@@ -49,31 +49,26 @@
     i = (i + FLAVOURS.length) % FLAVOURS.length;
     state.i = i;
     var f = FLAVOURS[i];
-    hero.style.setProperty('--hero-bg', f.bg);
-    hero.style.setProperty('--hero-tint', f.tint);
-    hero.style.setProperty('--hero-accent', f.accent);
-    hero.style.setProperty('background-color', f.bg);
-    $('#ghost').textContent = f.ghost;
-    $('#heroNum').textContent = f.num;
-    $('#heroCat').textContent = f.cat;
-    $('#heroName').textContent = f.name;
-    $('#heroTag').textContent = f.tag;
-    $('#heroDesc').textContent = f.desc;
-    $('#heroChips').innerHTML = f.chips.map(function (c) { return '<li>' + c + '</li>'; }).join('');
-    $('#heroPrice').innerHTML = num(f.price) + '<span class="rs"> €</span>';
-    var img = $('#heroImg');
-    img.src = 'assets/img/' + f.img + '.webp';
-    img.alt = f.name;
-    $$('.thumb').forEach(function (t) {
-      t.classList.toggle('is-on', Number(t.dataset.i) === i);
-    });
-    $('#stripIdx').textContent = f.num;
-    $('#mbName').textContent = f.name;
+    var jEl = $('#journey');
+    if (jEl) {
+      jEl.style.setProperty('--hero-accent', f.accent);
+      jEl.style.setProperty('--hero-tint', f.tint);
+    }
+    var eNum = $('#jNum'), eCat = $('#jCat'), eName = $('#jName'), eTag = $('#jTag'),
+        eDesc = $('#jDesc'), eChips = $('#jChips'), ePrice = $('#jPrice');
+    if (eNum) eNum.textContent = f.num;
+    if (eCat) eCat.textContent = f.cat;
+    if (eName) eName.textContent = f.name;
+    if (eTag) eTag.textContent = f.tag;
+    if (eDesc) eDesc.textContent = f.desc;
+    if (eChips) eChips.innerHTML = f.chips.map(function (c) { return '<li>' + c + '</li>'; }).join('');
+    if (ePrice) ePrice.innerHTML = num(f.price) + '<span class="rs"> €</span>';
+    var mb = $('#mbName');
+    if (mb) mb.textContent = f.name;
     updateTotal();
     if (!silent) {
-      img.classList.remove('is-entering');
-      void img.offsetWidth;
-      img.classList.add('is-entering');
+      var st = $('#jStage');
+      if (st) { st.classList.remove('is-entering'); void st.offsetWidth; st.classList.add('is-entering'); }
     }
   }
 
@@ -84,9 +79,10 @@
       if (cb.checked) extras += Number(cb.dataset.price || 0);
     });
     var total = (base + extras) * state.qty;
-    $('#addTotal').textContent = money(total);
-    $('#mbPrice').textContent = money(base + extras);
-    $('#qtyVal').textContent = state.qty;
+    var at = $('#addTotal'); if (at) at.textContent = money(total);
+    var mb = $('#mbPrice'); if (mb) mb.textContent = money(base + extras);
+    var qv = $('#qtyVal'); if (qv) qv.textContent = state.qty;
+    var ap = $('#jAddPrice'); if (ap) ap.textContent = money(total);
   }
 
   function toast(msg) {
@@ -135,8 +131,18 @@
       updateTotal();
     });
   });
-  $('#btnAdd').addEventListener('click', function () { addToCart(FLAVOURS[state.i].name); });
-  $('#mbAdd').addEventListener('click', function () { addToCart(FLAVOURS[state.i].name); });
+  var btnAdd = $('#btnAdd');
+  if (btnAdd) btnAdd.addEventListener('click', function () { addToCart(FLAVOURS[state.i].name); });
+  var mbAdd = $('#mbAdd');
+  if (mbAdd) mbAdd.addEventListener('click', function () { addToCart(FLAVOURS[state.i].name); });
+  var jAdd = $('#jAdd');
+  if (jAdd) jAdd.addEventListener('click', function () {
+    addToCart(FLAVOURS[state.i].name);
+    jAdd.classList.add('is-added');
+    var label = jAdd.innerHTML;
+    jAdd.innerHTML = 'ADDED ✓';
+    setTimeout(function () { jAdd.innerHTML = label; jAdd.classList.remove('is-added'); }, 1500);
+  });
 
   $$('.js-add').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -271,6 +277,7 @@
       if (jName) jName.textContent = FLAVOURS[near].name;
       if (jTag) jTag.textContent = FLAVOURS[near].tag;
       jDots.forEach(function (d, k) { d.classList.toggle('is-on', k === near); });
+      setFlavour(near, true);
     }
   }
   window.addEventListener('scroll', function () {
@@ -309,7 +316,7 @@
     }
   };
 
-  setFlavour(2, true);
+  setFlavour(0, true);
   markReveals();
 })();
 
