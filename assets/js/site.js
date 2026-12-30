@@ -6,32 +6,32 @@
     { name:'Litchi Lime', ghost:'LITCHI', cat:'COLD BEVERAGE', num:'01',
       tag:'ZESTY. COOL. IRRESISTIBLE.',
       desc:'Crushed ice with a kiss of mint. Rajshahi summer in a glass.',
-      chips:['FRESH LITCHI','LIME','MINT'], price:180, img:'litchi',
+      chips:['FRESH LITCHI','LIME','MINT'], price:4.5, img:'litchi',
       bg:'#b0455c', tint:'#ffd9e2', accent:'#ff8fb1' },
     { name:'Matcha Milk Tea', ghost:'MATCHA', cat:'BORA & TEA', num:'02',
       tag:'FIND YOUR GREEN MOMENT.',
       desc:'Stone-ground matcha, chewy pearls, cold milk. Slow sips only.',
-      chips:['MATCHA','PEARLS','OAT MILK'], price:300, img:'matcha',
+      chips:['MATCHA','PEARLS','OAT MILK'], price:5.2, img:'matcha',
       bg:'#567a2e', tint:'#eaffc9', accent:'#c6f26a' },
     { name:'Mango Lassi', ghost:'MANGO', cat:'LASSI', num:'03',
       tag:'GOLDEN. CREAMY. DIVINE.',
       desc:'Ripe Rajshahi mangoes blended with thick yoghurt.',
-      chips:['MANGO','YOGHURT','PISTACHIO'], price:150, img:'mango',
+      chips:['MANGO','YOGHURT','PISTACHIO'], price:4.2, img:'mango',
       bg:'#c67c12', tint:'#ffe6b0', accent:'#ffd166' },
     { name:'Blueberry Smoothie', ghost:'BERRY', cat:'SMOOTHIES', num:'04',
       tag:'SIP INTO SOMETHING DREAMY.',
       desc:'Wild blueberries blended with banana and fresh milk into a thick, velvet smooth smoothie.',
-      chips:['WILD BLUEBERRY','BANANA','FRESH MILK'], price:200, img:'blueberry',
+      chips:['WILD BLUEBERRY','BANANA','FRESH MILK'], price:4.8, img:'blueberry',
       bg:'#54284c', tint:'#f0c6ea', accent:'#cf8be0' },
     { name:'Dark Hot Chocolate', ghost:'COCOA', cat:'HOT DRINKS', num:'05',
       tag:'WARM. BOLD. COMFORTING.',
       desc:'Single-origin dark chocolate melted into steamed milk. The cup that warms you from the inside out.',
-      chips:['DARK CHOCOLATE','STEAMED MILK','COCOA'], price:250, img:'chocolate',
+      chips:['DARK CHOCOLATE','STEAMED MILK','COCOA'], price:4.6, img:'chocolate',
       bg:'#5e2f17', tint:'#f6c98a', accent:'#ffa94d' },
     { name:'Oreo Frappe', ghost:'OREO', cat:'FRAPPES', num:'06',
       tag:'DARK. RICH. UNAPOLOGETIC.',
       desc:'Crushed cookies, cold brew and cream, blended thick and topped with cocoa.',
-      chips:['OREO','COLD BREW','CREAM'], price:220, img:'oreo',
+      chips:['OREO','COLD BREW','CREAM'], price:5.0, img:'oreo',
       bg:'#3e3833', tint:'#efe6da', accent:'#d9c3a5' }
   ];
 
@@ -42,7 +42,8 @@
   var state = { i: 2, qty: 1, cart: 0 };
   var toastTimer;
 
-  function money(n) { return n.toFixed(2) + '₹'; }
+  function num(n) { return n.toFixed(2).replace('.', ','); }
+  function money(n) { return num(n) + ' €'; }
 
   function setFlavour(i, silent) {
     i = (i + FLAVOURS.length) % FLAVOURS.length;
@@ -59,7 +60,7 @@
     $('#heroTag').textContent = f.tag;
     $('#heroDesc').textContent = f.desc;
     $('#heroChips').innerHTML = f.chips.map(function (c) { return '<li>' + c + '</li>'; }).join('');
-    $('#heroPrice').innerHTML = f.price.toFixed(2) + '<span class="rs">₹</span>';
+    $('#heroPrice').innerHTML = num(f.price) + '<span class="rs"> €</span>';
     var img = $('#heroImg');
     img.src = 'assets/img/' + f.img + '.webp';
     img.alt = f.name;
@@ -235,6 +236,50 @@
       io.observe(el);
     });
   }
+
+
+  /* ---- flavour journey: pinned scroll-driven morph ---- */
+  var jSection = $('#journey'), jStage = $('#jStage'), jGhost = $('#jGhost');
+  var jName = $('#jName'), jTag = $('#jTag'), jDots = $$('#jDots li');
+  var jImgs = jStage ? $$('.journey__img', jStage) : [];
+  var jLastIdx = -1;
+  function hexToRgb(h) { h = h.replace('#', ''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+  function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
+  function journey() {
+    if (!jSection || !jImgs.length) return;
+    var r = jSection.getBoundingClientRect();
+    var total = jSection.offsetHeight - window.innerHeight;
+    var p = total > 0 ? (-r.top) / total : 0;
+    p = Math.max(0, Math.min(1, p));
+    var n = jImgs.length;
+    var idx = p * (n - 1);
+    jImgs.forEach(function (img, i) {
+      var d = i - idx;
+      var ad = Math.abs(d);
+      var o = Math.max(0, 1 - ad);
+      var rot = Math.max(-14, Math.min(14, d * 9));
+      var sc = 1 - Math.min(1, ad) * 0.14;
+      var ty = d * -26;
+      img.style.opacity = o.toFixed(3);
+      img.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+    });
+    var i0 = Math.floor(idx), i1 = Math.min(n - 1, i0 + 1), fr = idx - i0;
+    var c0 = hexToRgb(FLAVOURS[i0].bg), c1 = hexToRgb(FLAVOURS[i1].bg);
+    jSection.style.backgroundColor = 'rgb(' + lerp(c0[0],c1[0],fr) + ',' + lerp(c0[1],c1[1],fr) + ',' + lerp(c0[2],c1[2],fr) + ')';
+    var near = Math.round(idx);
+    if (near !== jLastIdx) {
+      jLastIdx = near;
+      if (jGhost) jGhost.textContent = FLAVOURS[near].ghost;
+      if (jName) jName.textContent = FLAVOURS[near].name;
+      if (jTag) jTag.textContent = FLAVOURS[near].tag;
+      jDots.forEach(function (d, k) { d.classList.toggle('is-on', k === near); });
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!jticking) { jticking = true; requestAnimationFrame(function () { journey(); jticking = false; }); }
+  }, { passive: true });
+  var jticking = false;
+  journey();
 
   /* ---- API for the showcase shell ---- */
   window.CZ = {
