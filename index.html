@@ -58,7 +58,7 @@
         <ul class="chips" id="heroChips">
           <li>MANGO</li><li>YOGHURT</li><li>PISTACHIO</li>
         </ul>
-        <p class="price"><span class="price__from">FROM</span><strong class="price__val" id="heroPrice">150.00<span class="rs">₹</span></strong></p>
+        <p class="price"><span class="price__from">FROM</span><strong class="price__val" id="heroPrice">4,20<span class="rs"> €</span></strong></p>
       </div>
 
       <div class="hero__stage">
@@ -102,9 +102,9 @@
         <div class="cfg__block">
           <span class="cfg__label">ADD-ONS</span>
           <ul class="addons">
-            <li><label class="addon"><input type="checkbox" data-addon="pearls" data-price="20"><span class="addon__box" aria-hidden="true"></span><span class="addon__name">Extra pearls</span><span class="addon__price">+20.00<span class="rs">₹</span></span></label></li>
-            <li><label class="addon"><input type="checkbox" data-addon="cream" data-price="15"><span class="addon__box" aria-hidden="true"></span><span class="addon__name">Whipped cream</span><span class="addon__price">+15.00<span class="rs">₹</span></span></label></li>
-            <li><label class="addon"><input type="checkbox" data-addon="drizzle" data-price="25"><span class="addon__box" aria-hidden="true"></span><span class="addon__name">Chocolate drizzle</span><span class="addon__price">+25.00<span class="rs">₹</span></span></label></li>
+            <li><label class="addon"><input type="checkbox" data-addon="pearls" data-price="0.5"><span class="addon__box" aria-hidden="true"></span><span class="addon__name">Extra pearls</span><span class="addon__price">+0,50<span class="rs"> €</span></span></label></li>
+            <li><label class="addon"><input type="checkbox" data-addon="cream" data-price="0.4"><span class="addon__box" aria-hidden="true"></span><span class="addon__name">Whipped cream</span><span class="addon__price">+0,40<span class="rs"> €</span></span></label></li>
+            <li><label class="addon"><input type="checkbox" data-addon="drizzle" data-price="0.6"><span class="addon__box" aria-hidden="true"></span><span class="addon__name">Chocolate drizzle</span><span class="addon__price">+0,60<span class="rs"> €</span></span></label></li>
           </ul>
         </div>
 
@@ -114,7 +114,7 @@
             <span class="qty__val" id="qtyVal">1</span>
             <button class="qty__btn" data-step="1" aria-label="Increase">+</button>
           </div>
-          <button class="btn-add" id="btnAdd">ADD <span id="addTotal">150.00₹</span></button>
+          <button class="btn-add" id="btnAdd">ADD <span id="addTotal">4,20 €</span></button>
         </div>
       </aside>
     </div>
@@ -138,6 +138,31 @@
     <p class="strip__hint"><span id="stripIdx">03</span><span class="strip__dash"></span>06 <em>DRAG TO EXPLORE</em></p>
   </section>
 
+
+  <!-- ============ FLAVOUR JOURNEY (scroll-pinned) ============ -->
+  <section class="journey" id="journey" aria-label="The line-up">
+    <div class="journey__pin">
+      <div class="journey__ghost" id="jGhost" aria-hidden="true">LITCHI</div>
+      <div class="journey__stage" id="jStage">
+        <img class="journey__img" src="assets/img/litchi.webp" alt="Litchi Lime">
+        <img class="journey__img" src="assets/img/matcha.webp" alt="Matcha Milk Tea">
+        <img class="journey__img" src="assets/img/mango.webp" alt="Mango Lassi">
+        <img class="journey__img" src="assets/img/blueberry.webp" alt="Blueberry Smoothie">
+        <img class="journey__img" src="assets/img/chocolate.webp" alt="Dark Hot Chocolate">
+        <img class="journey__img" src="assets/img/oreo.webp" alt="Oreo Frappe">
+      </div>
+      <div class="journey__meta">
+        <p class="journey__eyebrow">THE LINE-UP</p>
+        <h2 class="journey__name" id="jName">Litchi Lime</h2>
+        <p class="journey__tag" id="jTag">ZESTY. COOL. IRRESISTIBLE.</p>
+      </div>
+      <ul class="journey__dots" id="jDots" aria-hidden="true">
+        <li class="is-on"></li><li></li><li></li><li></li><li></li><li></li>
+      </ul>
+      <p class="journey__hint">KEEP SCROLLING</p>
+    </div>
+  </section>
+
   <!-- ============ MENU ============ -->
   <section class="menu" id="menu">
     <div class="menu__head">
@@ -149,74 +174,74 @@
     </div>
 
     <div class="cards">
-      <article class="card" style="--c:#b9335f;--c2:#8f2549" data-name="Litchi Lime" data-price="180">
+      <article class="card" style="--c:#b9335f;--c2:#8f2549" data-name="Litchi Lime" data-price="4.5">
         <span class="card__ghost" aria-hidden="true">LITCHI</span>
         <img class="card__img" src="assets/img/litchi.webp" alt="Litchi Lime">
         <div class="card__body">
           <p class="card__cat">COLD BEVERAGE</p>
           <h3 class="card__name">Litchi Lime</h3>
           <p class="card__tag">ZESTY. COOL. IRRESISTIBLE.</p>
-          <p class="card__price"><span>FROM</span> 180.00<span class="rs">₹</span></p>
+          <p class="card__price"><span>FROM</span> 4,50<span class="rs"> €</span></p>
         </div>
         <button class="card__add js-add" aria-label="Add Litchi Lime to order">+</button>
       </article>
 
-      <article class="card" style="--c:#567a2e;--c2:#3f5c20" data-name="Matcha Milk Tea" data-price="300">
+      <article class="card" style="--c:#567a2e;--c2:#3f5c20" data-name="Matcha Milk Tea" data-price="5.2">
         <span class="card__ghost" aria-hidden="true">MATCHA</span>
         <img class="card__img" src="assets/img/matcha.webp" alt="Matcha Milk Tea">
         <div class="card__body">
           <p class="card__cat">BORA &amp; TEA</p>
           <h3 class="card__name">Matcha Milk Tea</h3>
           <p class="card__tag">FIND YOUR GREEN MOMENT.</p>
-          <p class="card__price"><span>FROM</span> 300.00<span class="rs">₹</span></p>
+          <p class="card__price"><span>FROM</span> 5,20<span class="rs"> €</span></p>
         </div>
         <button class="card__add js-add" aria-label="Add Matcha Milk Tea to order">+</button>
       </article>
 
-      <article class="card" style="--c:#c67c12;--c2:#9d5f07" data-name="Mango Lassi" data-price="150">
+      <article class="card" style="--c:#c67c12;--c2:#9d5f07" data-name="Mango Lassi" data-price="4.2">
         <span class="card__ghost" aria-hidden="true">MANGO</span>
         <img class="card__img" src="assets/img/mango.webp" alt="Mango Lassi">
         <div class="card__body">
           <p class="card__cat">LASSI</p>
           <h3 class="card__name">Mango Lassi</h3>
           <p class="card__tag">GOLDEN. CREAMY. DIVINE.</p>
-          <p class="card__price"><span>FROM</span> 150.00<span class="rs">₹</span></p>
+          <p class="card__price"><span>FROM</span> 4,20<span class="rs"> €</span></p>
         </div>
         <button class="card__add js-add" aria-label="Add Mango Lassi to order">+</button>
       </article>
 
-      <article class="card" style="--c:#66335e;--c2:#4a2344" data-name="Blueberry Smoothie" data-price="200">
+      <article class="card" style="--c:#66335e;--c2:#4a2344" data-name="Blueberry Smoothie" data-price="4.8">
         <span class="card__ghost" aria-hidden="true">BERRY</span>
         <img class="card__img" src="assets/img/blueberry.webp" alt="Blueberry Smoothie">
         <div class="card__body">
           <p class="card__cat">SMOOTHIES</p>
           <h3 class="card__name">Blueberry Smoothie</h3>
           <p class="card__tag">SIP INTO SOMETHING DREAMY.</p>
-          <p class="card__price"><span>FROM</span> 200.00<span class="rs">₹</span></p>
+          <p class="card__price"><span>FROM</span> 4,80<span class="rs"> €</span></p>
         </div>
         <button class="card__add js-add" aria-label="Add Blueberry Smoothie to order">+</button>
       </article>
 
-      <article class="card" style="--c:#743a1c;--c2:#54260f" data-name="Dark Hot Chocolate" data-price="250">
+      <article class="card" style="--c:#743a1c;--c2:#54260f" data-name="Dark Hot Chocolate" data-price="4.6">
         <span class="card__ghost" aria-hidden="true">COCOA</span>
         <img class="card__img" src="assets/img/chocolate.webp" alt="Dark Hot Chocolate">
         <div class="card__body">
           <p class="card__cat">HOT DRINKS</p>
           <h3 class="card__name">Dark Hot Chocolate</h3>
           <p class="card__tag">WARM. BOLD. COMFORTING.</p>
-          <p class="card__price"><span>FROM</span> 250.00<span class="rs">₹</span></p>
+          <p class="card__price"><span>FROM</span> 4,60<span class="rs"> €</span></p>
         </div>
         <button class="card__add js-add" aria-label="Add Dark Hot Chocolate to order">+</button>
       </article>
 
-      <article class="card" style="--c:#4a433b;--c2:#332d27" data-name="Oreo Frappe" data-price="220">
+      <article class="card" style="--c:#4a433b;--c2:#332d27" data-name="Oreo Frappe" data-price="5.0">
         <span class="card__ghost" aria-hidden="true">OREO</span>
         <img class="card__img" src="assets/img/oreo.webp" alt="Oreo Frappe">
         <div class="card__body">
           <p class="card__cat">FRAPPES</p>
           <h3 class="card__name">Oreo Frappe</h3>
           <p class="card__tag">DARK. RICH. UNAPOLOGETIC.</p>
-          <p class="card__price"><span>FROM</span> 220.00<span class="rs">₹</span></p>
+          <p class="card__price"><span>FROM</span> 5,00<span class="rs"> €</span></p>
         </div>
         <button class="card__add js-add" aria-label="Add Oreo Frappe to order">+</button>
       </article>
@@ -238,7 +263,7 @@
         <div><dt>16K+</dt><dd>Happy faces</dd></div>
         <div><dt>79+</dt><dd>Drinks on the menu</dd></div>
         <div><dt>4.9★</dt><dd>Average rating</dd></div>
-        <div><dt>12-12</dt><dd>Open every day</dd></div>
+        <div><dt>12–12</dt><dd>Open every day</dd></div>
       </dl>
     </div>
   </section>
@@ -365,7 +390,7 @@
 </footer>
 
 <div class="mobilebar" id="mobileBar">
-  <div class="mobilebar__info"><b id="mbName">Mango Lassi</b><span><span id="mbPrice">150.00₹</span> · <em>Customize</em></span></div>
+  <div class="mobilebar__info"><b id="mbName">Mango Lassi</b><span><span id="mbPrice">4,20 €</span> · <em>Customize</em></span></div>
   <button class="mobilebar__add" id="mbAdd">Add to order <span aria-hidden="true">+</span></button>
 </div>
 
